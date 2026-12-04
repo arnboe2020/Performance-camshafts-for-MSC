@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build & Deploy Mod",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "PerformanceCamshafts.csproj", "-c", "Release"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

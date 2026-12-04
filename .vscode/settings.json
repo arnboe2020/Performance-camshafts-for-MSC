@@ -1,0 +1,8 @@
+{
+  "dotnet.defaultSolution": "PerformanceCamshafts.csproj",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}
