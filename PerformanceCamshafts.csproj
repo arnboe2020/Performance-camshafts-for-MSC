@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <AssemblyName>PerformanceCamshafts</AssemblyName>
+    <RootNamespace>PerformanceCamshafts</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <OutputType>Library</OutputType>
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <MscManagedDir Condition="'$(MscManagedDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\My Summer Car\mysummercar_Data\Managed</MscManagedDir>
+    <MscModsDir Condition="'$(MscModsDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\My Summer Car\Mods</MscModsDir>
+  </PropertyGroup>
+
+  <!-- Allows building .NET 3.5 in VS Code with modern dotnet CLI without old VS targeting packs -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net35" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- My Summer Car & MSCLoader References (Private=false prevents copying game DLLs to output) -->
+  <ItemGroup>
+    <Reference Include="MSCLoader">
+      <HintPath>$(MscManagedDir)\MSCLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(MscManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(MscManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="PlayMaker">
+      <HintPath>$(MscManagedDir)\PlayMaker.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(MscManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(MscManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MscModApi">
+      <HintPath>$(MscModsDir)\MscModApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Auto-copy compiled mod DLL directly into the MSC Mods folder after build -->
+  <Target Name="DeployToMscMods" AfterTargets="Build" Condition="Exists('$(MscModsDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MscModsDir)" SkipUnchangedFiles="true" />
+    <Message Text="Deployed PerformanceCamshafts.dll to $(MscModsDir)" Importance="high" />
+  </Target>
+</Project>
